@@ -1,0 +1,13 @@
+{
+  "name": "TRI-tendon-strength",
+  "short_name": "Tendon Strength",
+  "description": "Five-movement tendon strength session built on slow eccentrics, long holds and low-load volume, with progress tracking.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#182542",
+  "theme_color": "#182542",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

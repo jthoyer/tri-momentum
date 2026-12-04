@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>TRI-tendon-strength</title>
+<meta name="description" content="Five-movement tendon strength session built on slow eccentrics, long holds and low-load volume, with progress tracking." />
+<meta name="theme-color" content="#182542" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Tendon Strength" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main class="shell">
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="TRI-tendon-strength home">
+      <b>TRI-tendon-strength</b>
+    </a>
+    <button class="text-button" id="resetButton" type="button">Reset session</button>
+  </header>
+
+  <div class="completion-banner hidden" id="completionBanner" role="status">
+    <p class="completion-title">Well done! Session complete &#127881;</p>
+    <p class="completion-sub">All 5 exercises logged &mdash; that&rsquo;s session #<span id="completionCount">0</span>.</p>
+    <button class="primary-button" id="completionResetButton" type="button">Reset &amp; go again</button>
+  </div>
+
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">TENDON STRENGTH &middot; FULL BODY</p>
+      <h1>Slow-load <em>tendon</em> strength</h1>
+      <p>Five movements for the tissue that carries every ounce of your strength. Tendons don&rsquo;t need heavy and fast &mdash; they need slow and long: controlled lowerings, long holds and low-load volume, done often.</p>
+
+      <div class="session-meta">
+        <div class="session-meta-item"><span class="meta-label">Structure</span><span>5 exercises, 3&ndash;5 sets each &mdash; 3&ndash;5 second lowerings, low load, high reps, trained often</span></div>
+        <div class="session-meta-item"><span class="meta-label">Equipment</span><span>A step, a chin-up bar, a cable or band, and a backpack for load</span></div>
+      </div>
+
+      <div class="progress-block">
+        <div class="progress-top">
+          <span class="progress-count"><span id="progressDone">0</span> / <span id="progressTotal">0</span> sets logged</span>
+          <span class="progress-pct" id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="sessions-completed"><span id="sessionsCompleted">0</span> sessions completed all-time</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="phase-card" id="phaseMain" aria-labelledby="phaseMainTitle">
+    <div class="card-header">
+      <div><p class="eyebrow phase-eyebrow">SESSION &middot; 5 EXERCISES</p><h2 id="phaseMainTitle">Tendon strength session</h2></div>
+      <span class="phase-progress" id="phaseMainProgress">0/17</span>
+    </div>
+    <p class="card-intro">Tendons adapt slower than muscle because they carry so little blood. Rest starves them; gentle load builds them. Work through slowly &mdash; a bit of discomfort is fine, but sharp pain that&rsquo;s worse the next morning means pull back.</p>
+    <div class="exercise-list" id="phaseMainList"></div>
+  </section>
+
+  <section class="info-card" aria-labelledby="remindersTitle">
+    <h2 id="remindersTitle">Key technique reminders</h2>
+    <ol class="reminder-list">
+      <li><strong>The lowering is the workout:</strong> 3&ndash;5 seconds down on every rep. Most people drop the weight and rush the next rep &mdash; that skips the part that rebuilds the tendon.</li>
+      <li><strong>Low intensity, high volume, done often:</strong> tendons respond to blood flow and time under tension, not to heavy, fast loading.</li>
+      <li><strong>Long holds build strength at the angle you hold:</strong> for a sore knee, a hard wall sit can calm it down instead of flaring it up.</li>
+      <li><strong>Straight vs bent knee (heel drop):</strong> a straight knee hits the top of the calf; a bent knee reaches the soleus deeper down. Do both.</li>
+      <li><strong>Keep the hips locked (Nordics):</strong> the second your hips fold, the hamstring is out of the movement. One straight line, glutes squeezed.</li>
+      <li><strong>Progress by load or time, never by rushing:</strong> add a backpack, slow the descent further, or hold longer &mdash; and be patient. Tendons change slower than muscle.</li>
+    </ol>
+  </section>
+
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
