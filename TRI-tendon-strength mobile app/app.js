@@ -5,13 +5,23 @@
   var SESSIONS_KEY = 'triTendonStrength.sessionsCompleted.v1';
   var DEFAULT_SETS = 3;
 
+  var VIDEO_URL = 'https://www.youtube.com/watch?v=KqpAYTFsAxs';
+
   var mainCircuit = [
-    { id: 'e1', sets: 3, name: 'Slow Single-Leg Heel Drop', dose: '3 sets of 15 each way', cue: 'Achilles. Stand on the edge of a step, both feet on, then shift onto one leg and lower your heel for 4 seconds — well below the step. Do a straight-knee set (top of the calf) and a bent-knee set (soleus, deeper down). Start 2-up / 2-down, progress to 2-up / 1-down, then add a loaded backpack. Don’t cut the bottom short — that’s where the tendon works hardest.' },
-    { id: 'e2', sets: 5, name: 'Wall Sit → Deep Split Squat Hold', dose: '5 max holds, 45s+', cue: 'Knees. Wall sit with thighs parallel and hold 45 seconds — by the end it should be a real fight; a high, easy sit does nothing. Then a split squat hold with the front knee well over the toe, adding load or taking 5 seconds to lower into the bottom. Holds build strength at that exact angle and can calm a sore knee instead of flaring it.' },
-    { id: 'e3', sets: 3, name: 'Nordic Negatives + Hamstring Bounce', dose: '3 sets of 5 negatives', cue: 'Hamstrings. Kneel with your ankles anchored, one straight line from knees to head. Lower forward as slowly as you can, fight every inch, catch yourself with your hands at the bottom, then push back up. Hips locked, glutes squeezed — the second your hips fold, the hamstring is out of it. Not there yet? Start with heels on a bench, a hip lift, slider curls, or a band-assisted Nordic. Finish with heel-up bounces on a bar: small rhythmic pulses, only where you can already sit still.' },
-    { id: 'e4', sets: 3, name: 'Chin-Up Negatives, Eccentric Curls & Rope Press-Downs', dose: '3 × 5 negatives; 3 × 10–15 curls/press-downs', cue: 'Elbows. Jump or step to the top of a chin-up, chin over the bar, then lower for 5–6 seconds fighting all the way to straight arms. On the cable: curl up with two hands, lower with one for 5 seconds (front of the elbow); rope press-downs push down fast and return slow (back of the elbow). If you can’t control the lowering, the weight is too heavy. Hang from a bar daily to feed the elbow long, constant load.' },
-    { id: 'e5', sets: 3, name: 'Wrist Conditioning', dose: '2–3 rounds, daily', cue: 'Wrists. On all fours, rock forward and back over flat palms with fingers pointing forward, then onto the backs of your hands, then fists. Keep your knees down and most of your weight in your legs at first, shifting more into the arms as they adapt. Progress to slow wrist push-ups, a plank on the backs of your hands, then a handstand. Train them every session as a warm-up and cool-down — they respond fast to volume.' }
+    { id: 'e1', sets: 3, t: 200, name: 'Slow Single-Leg Heel Drop', dose: '3 sets of 15 each way', cue: 'Achilles. Stand on the edge of a step, both feet on, then shift onto one leg and lower your heel for 4 seconds — well below the step. Do a straight-knee set (top of the calf) and a bent-knee set (soleus, deeper down). Start 2-up / 2-down, progress to 2-up / 1-down, then add a loaded backpack. Don’t cut the bottom short — that’s where the tendon works hardest.' },
+    { id: 'e2', sets: 5, t: 260, name: 'Wall Sit → Deep Split Squat Hold', dose: '5 max holds, 45s+', cue: 'Knees. Wall sit with thighs parallel and hold 45 seconds — by the end it should be a real fight; a high, easy sit does nothing. Then a split squat hold with the front knee well over the toe, adding load or taking 5 seconds to lower into the bottom. Holds build strength at that exact angle and can calm a sore knee instead of flaring it.' },
+    { id: 'e3', sets: 3, t: 317, name: 'Nordic Negatives + Hamstring Bounce', dose: '3 sets of 5 negatives', cue: 'Hamstrings. Kneel with your ankles anchored, one straight line from knees to head. Lower forward as slowly as you can, fight every inch, catch yourself with your hands at the bottom, then push back up. Hips locked, glutes squeezed — the second your hips fold, the hamstring is out of it. Not there yet? Start with heels on a bench, a hip lift, slider curls, or a band-assisted Nordic. Finish with heel-up bounces on a bar: small rhythmic pulses, only where you can already sit still.' },
+    { id: 'e4', sets: 3, t: 427, name: 'Chin-Up Negatives, Eccentric Curls & Rope Press-Downs', dose: '3 × 5 negatives; 3 × 10–15 curls/press-downs', cue: 'Elbows. Jump or step to the top of a chin-up, chin over the bar, then lower for 5–6 seconds fighting all the way to straight arms. On the cable: curl up with two hands, lower with one for 5 seconds (front of the elbow); rope press-downs push down fast and return slow (back of the elbow). If you can’t control the lowering, the weight is too heavy. Hang from a bar daily to feed the elbow long, constant load.' },
+    { id: 'e5', sets: 3, t: 517, name: 'Wrist Conditioning', dose: '2–3 rounds, daily', cue: 'Wrists. On all fours, rock forward and back over flat palms with fingers pointing forward, then onto the backs of your hands, then fists. Keep your knees down and most of your weight in your legs at first, shifting more into the arms as they adapt. Progress to slow wrist push-ups, a plank on the backs of your hands, then a handstand. Train them every session as a warm-up and cool-down — they respond fast to volume.' }
   ];
+
+  function videoLink(ex) {
+    if (!ex.t) return '';
+    var label = Math.floor(ex.t / 60) + ':' + ('0' + (ex.t % 60)).slice(-2);
+    return '<a class="exercise-video" href="' + VIDEO_URL + '&t=' + ex.t + 's" target="_blank" rel="noopener" aria-label="Watch ' + ex.name + ' in the source video at ' + label + ' (opens YouTube)">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>' +
+      'Watch · ' + label + '</a>';
+  }
 
   function setsFor(ex) { return ex.sets || DEFAULT_SETS; }
 
@@ -70,7 +80,8 @@
       body.className = 'exercise-body';
       body.innerHTML =
         '<div class="exercise-top"><h3 class="exercise-name">' + ex.name + '</h3><span class="exercise-dose">' + ex.dose + '</span></div>' +
-        '<p class="exercise-cue">' + ex.cue + '</p>';
+        '<p class="exercise-cue">' + ex.cue + '</p>' +
+        videoLink(ex);
 
       var sets = document.createElement('div');
       sets.className = 'round-checks';

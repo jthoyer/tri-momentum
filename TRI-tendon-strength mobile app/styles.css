@@ -60,6 +60,11 @@ body{margin:0;background:var(--canvas);color:var(--ink);font:400 16px/1.5 "DM Sa
 .exercise-row.checked .exercise-name{color:var(--muted);text-decoration:line-through;text-decoration-color:#a9b6c9}
 .exercise-dose{flex-shrink:0;color:var(--brand-blue);font-size:12.5px;font-weight:700;white-space:nowrap}
 .exercise-cue{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.exercise-video{display:inline-flex;align-items:center;gap:7px;min-height:36px;margin-top:10px;padding:6px 13px 6px 10px;border-radius:999px;background:var(--navy-bg);color:#0d5c86;font-size:12.5px;font-weight:700;text-decoration:none;transition:background .15s ease}
+.exercise-video:hover{background:#e2e9f8;text-decoration:underline}
+.exercise-video:focus-visible{outline:3px solid #285ba8;outline-offset:2px}
+.exercise-video svg{width:14px;height:14px;flex-shrink:0}
+.exercise-row.checked .exercise-video{background:#dcebdf}
 
 .round-checks{display:flex;gap:10px;margin-top:16px}
 .round-btn{min-width:44px;min-height:32px;padding:0 4px;border-radius:8px;border:2px solid #aab5c6;background:#fff;color:var(--muted);font:700 12px "DM Sans";cursor:pointer}
