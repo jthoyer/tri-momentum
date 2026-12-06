@@ -172,6 +172,10 @@ function doGet(e) {
   if (e && e.parameter && e.parameter.phases === '1') {
     return listPhases_();
   }
+  // v2 schedule home screen (v2/index.html): read-only, one calendar only.
+  if (e && e.parameter && e.parameter.movement === '1') {
+    return listMovement_(e);
+  }
   // SPIKE (calendar start screen, stage b precursor). Throwaway: stage b
   // replaces it. Deliberately not `list=1`: doGet checks that first.
   if (e && e.parameter && e.parameter.calendar === '1') {
@@ -180,6 +184,80 @@ function doGet(e) {
   return ContentService
     .createTextOutput('TRI Momentum training log endpoint is live.')
     .setMimeType(ContentService.MimeType.TEXT);
+}
+
+// ---------------------------------------------------------------------
+// v2 schedule: read the Movement calendar (v2/index.html).
+//
+// Reads ONE calendar: the id in the Script Property MOVEMENT_CALENDAR_ID
+// (Project Settings -> Script properties). The id is kept out of this public
+// repo on purpose, and nothing in the request can choose another calendar.
+// Returns only title, start, end and all-day. Never descriptions, guests,
+// locations or Meet links: event descriptions hold other people's emails.
+// This /exec URL is public, so anyone with it can read these titles and times.
+//
+// Times are wall-clock strings in the calendar's own zone, "yyyy-MM-ddTHH:mm".
+// All-day events give dates, end exclusive, as Google stores them.
+// Range: ?from=YYYY-MM-DD&to=YYYY-MM-DD (inclusive), at most 62 days.
+var MOVEMENT_MAX_DAYS = 62;
+
+function listMovement_(e) {
+  var json = function (obj) {
+    return ContentService.createTextOutput(JSON.stringify(obj))
+      .setMimeType(ContentService.MimeType.JSON);
+  };
+  try {
+    var id = PropertiesService.getScriptProperties().getProperty('MOVEMENT_CALENDAR_ID');
+    if (!id) return json({ ok: false, error: 'not_configured' });
+    var cal = CalendarApp.getCalendarById(id);
+    if (!cal) return json({ ok: false, error: 'not_configured' });
+    var tz = cal.getTimeZone() || Session.getScriptTimeZone();
+
+    var isDate = function (s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || ''); };
+    var p = (e && e.parameter) || {};
+    var todayStr = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
+    var from = isDate(p.from) ? p.from : todayStr;
+    var to = isDate(p.to) ? p.to : from;
+    var start = movementDate_(from, tz);
+    var end = movementDate_(to, tz);
+    end = new Date(end.getTime() + 86400000); // inclusive end day
+    if (end <= start) end = new Date(start.getTime() + 86400000);
+    if (end - start > MOVEMENT_MAX_DAYS * 86400000) {
+      end = new Date(start.getTime() + MOVEMENT_MAX_DAYS * 86400000);
+    }
+
+    var fmt = "yyyy-MM-dd'T'HH:mm";
+    var events = cal.getEvents(start, end).map(function (ev) {
+      if (ev.isAllDayEvent()) {
+        return {
+          title: ev.getTitle(),
+          allDay: true,
+          start: Utilities.formatDate(ev.getAllDayStartDate(), tz, 'yyyy-MM-dd'),
+          end: Utilities.formatDate(ev.getAllDayEndDate(), tz, 'yyyy-MM-dd')
+        };
+      }
+      return {
+        title: ev.getTitle(),
+        allDay: false,
+        start: Utilities.formatDate(ev.getStartTime(), tz, fmt),
+        end: Utilities.formatDate(ev.getEndTime(), tz, fmt)
+      };
+    });
+    return json({ ok: true, timeZone: tz, from: from, to: to, events: events });
+  } catch (err) {
+    return json({ ok: false, error: 'failed' });
+  }
+}
+
+// Midnight of a YYYY-MM-DD day in the given zone, as a Date.
+function movementDate_(ymd, tz) {
+  var parts = ymd.split('-');
+  var guess = new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]));
+  // Shift by the zone's offset at that moment so the instant is local midnight.
+  var offset = Utilities.formatDate(guess, tz, 'Z'); // e.g. +1100
+  var sign = offset.charAt(0) === '-' ? -1 : 1;
+  var mins = sign * (parseInt(offset.substr(1, 2), 10) * 60 + parseInt(offset.substr(3, 2), 10));
+  return new Date(guess.getTime() - mins * 60000);
 }
 
 // ---------------------------------------------------------------------
