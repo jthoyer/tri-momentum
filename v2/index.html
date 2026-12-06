@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0022FF">
+<title>TRI Momentum · Schedule</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* TRI Momentum v2 — schedule home screen (option C, "Timeline").
+   Tokens copied verbatim from v1's index.html :root and style-guide.md.
+   Do not add colours here that v1 does not have. */
+:root{
+  --bg:#F7F8FC;--s1:#FFFFFF;--s3:#F0F2F8;--s4:#E8EBF5;
+  --ink:#0E1020;--ink2:#4B5278;--ink3:#626B8C;
+  --bd:rgba(14,16,32,0.08);--bd2:rgba(14,16,32,0.14);
+  --blue:#0022FF;--blue-l:#E8EFFE;--blue-m:#4F7BE8;
+  --swim:#0022FF;--swim-l:#E8EFFE;--bike:#0F6E56;--bike-l:#E1F5EE;
+  --run:#993C1D;--run-l:#FAECE7;--brick:#534AB7;--brick-l:#EEEDFE;
+  --strength:#854F0B;--strength-l:#FAEEDA;--rest:#8B93B8;--rest-l:#F0F2F8;
+  --fd:'Outfit',sans-serif;--fb:'Outfit',sans-serif;--fm:'Outfit',sans-serif;
+  --rmd:10px;--rlg:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:15px;line-height:1.55;min-height:100vh}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+
+/* Header: sticky, white, 0.5px --bd border (style guide: page headers) */
+.hd{position:sticky;top:0;z-index:5;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 1.25rem 12px;background:var(--s1);border-bottom:.5px solid var(--bd)}
+.eyebrow{font-family:var(--fm);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);line-height:1.2}
+h1{font-family:var(--fd);font-size:23px;font-weight:600;letter-spacing:-.3px;line-height:1.25;color:var(--ink)}
+.today-btn{flex:none;min-height:44px;min-width:44px;padding:0 16px;border:1px solid var(--bd2);border-radius:999px;background:var(--s1);color:var(--blue);font-size:14px;font-weight:600;cursor:pointer}
+
+main{flex:1;padding:.5rem 1.25rem 2rem}
+.notice{margin-top:1rem;padding:12px 14px;border-radius:var(--rmd);background:var(--blue-l);color:var(--ink);font-size:14px;line-height:1.5}
+.notice.empty{background:var(--s1);border:.5px dashed var(--bd2);color:var(--ink2)}
+.notice b{font-weight:600}
+
+/* Day section */
+.day{margin-top:.9rem}
+.day-hd{position:sticky;top:var(--hd-h,72px);z-index:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:10px 0 6px;background:var(--bg)}
+.day-hd h2{font-family:var(--fd);font-size:17px;font-weight:600;line-height:1.3}
+.day-date{font-size:13px;font-weight:500;color:var(--ink2)}
+.day-tag{font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--blue-l);color:var(--blue)}
+.day-total{margin-left:auto;font-family:var(--fm);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.rows{list-style:none}
+.nothing{padding:6px 0 4px 76px;font-size:14px;color:var(--ink2)}
+
+/* All-day event */
+.allday{margin:2px 0 8px 76px;padding:8px 12px;border-radius:var(--rmd);background:var(--c2);color:var(--ink);font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.allday span{display:block;font-family:var(--fm);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+
+/* Timed row: hanging time · rail · card */
+.row{display:grid;grid-template-columns:52px 16px minmax(0,1fr);column-gap:8px}
+.time{padding-top:10px;text-align:right;font-family:var(--fd);font-size:17px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.time small{display:block;margin-top:3px;font-size:11.5px;font-weight:500;color:var(--ink3)}
+.rail{position:relative}
+.rail::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--s4)}
+.rows > .row:first-child .rail::before{top:14px}
+.rows > .row:last-child .rail::before{bottom:calc(100% - 20px)}
+.rail i{position:absolute;left:2px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg)}
+.card{margin:4px 0 6px;padding:9px 12px 10px;border-radius:var(--rmd);background:var(--c2)}
+.card-title{font-family:var(--fd);font-size:15px;font-weight:600;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+.card-meta{margin-top:1px;font-size:13px;color:var(--ink2)}
+/* Past (ended today): muted, not faded, so text keeps its contrast */
+.row.past .time{color:var(--ink3)}
+.row.past .card{background:var(--s3)}
+.row.past .card-title{color:var(--ink2)}
+.row.past .rail i{background:var(--s1);box-shadow:0 0 0 2px var(--c) inset,0 0 0 3px var(--bg)}
+
+/* Now line */
+.now{display:grid;grid-template-columns:52px 16px minmax(0,1fr);column-gap:8px;align-items:center;margin:2px 0}
+.now b{text-align:right;font-size:11.5px;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
+.now i{width:12px;height:12px;margin-left:2px;border-radius:50%;background:var(--blue)}
+.now span{height:2px;background:var(--blue);border-radius:2px}
+
+.more{display:block;width:100%;min-height:44px;margin-top:1.4rem;padding:12px;border:1px solid var(--bd2);border-radius:var(--rmd);background:var(--s1);color:var(--blue);font-size:14px;font-weight:600;cursor:pointer}
+.foot{margin-top:1.4rem;font-size:13px;color:var(--ink2);text-align:center}
+.foot a{color:var(--blue);font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hd" id="hd">
+    <div>
+      <p class="eyebrow">Movement</p>
+      <h1 id="month">Schedule</h1>
+    </div>
+    <button class="today-btn" id="today-btn" type="button">Today</button>
+  </header>
+  <main id="main" aria-live="polite" aria-busy="true">
+    <p class="notice" id="status">Reading your calendar…</p>
+  </main>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  // Same Apps Script web app v1 uses. ?movement=1 reads only the calendar whose
+  // id sits in the script property MOVEMENT_CALENDAR_ID (see apps-script/Code.gs).
+  var CALENDAR_URL = 'https://script.google.com/macros/s/AKfycbxqgAW5vtM3OonTIFQk_634WJLlk2f5YujJ5D65Nw76l8shoj4R1pf2zgrmHmKzY7_e_g/exec';
+  var CACHE_KEY = 'triMomentumV2Movement_v1';
+  var SPAN_DAYS = 14;
+
+  var WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  // Discipline from the title: the earliest keyword wins, so
+  // "REHAB BIKE: easy spin" is rehab and "Swim: GYM" is swim.
+  var KINDS = [
+    { kind:'swim', re:/\bswim/i },
+    { kind:'bike', re:/\b(bike|ride|spin|cycl)/i },
+    { kind:'run', re:/\brun/i },
+    { kind:'brick', re:/\bbrick/i },
+    { kind:'rehab', re:/\b(rehab|mobility|stretch|yoga)/i },
+    { kind:'strength', re:/\b(strength|gym|weights)/i }
+  ];
+  var COLOURS = {
+    swim:['var(--swim)','var(--swim-l)'], bike:['var(--bike)','var(--bike-l)'],
+    run:['var(--run)','var(--run-l)'], brick:['var(--brick)','var(--brick-l)'],
+    rehab:['var(--brick)','var(--brick-l)'], strength:['var(--strength)','var(--strength-l)'],
+    other:['var(--rest)','var(--rest-l)']
+  };
+  function kindOf(title){
+    var best = null, at = Infinity;
+    KINDS.forEach(function(k){
+      var m = k.re.exec(title || '');
+      if(m && m.index < at){ at = m.index; best = k.kind; }
+    });
+    return best || 'other';
+  }
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function iso(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseISO(s){ var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(s, n){ var d = parseISO(s); d.setDate(d.getDate() + n); return iso(d); }
+  function hm(d){ return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function minutes(t){ return +t.slice(0,2) * 60 + +t.slice(3,5); }
+  function dur(m){
+    if(m <= 0) return '';
+    if(m < 60) return m + ' min';
+    return Math.floor(m / 60) + 'h' + (m % 60 ? pad(m % 60) : '');
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  var state = { from:null, to:null, events:[], source:'none', savedAt:null, error:null };
+
+  // Normalise one event from the script into {day, allDay, start, end, title, kind}.
+  // Times arrive as wall-clock strings in the calendar's zone: "YYYY-MM-DDTHH:mm".
+  function expand(ev){
+    var out = [];
+    var title = String(ev.title || 'Untitled');
+    if(ev.allDay){
+      // All-day end dates are exclusive, as Google stores them.
+      var d = String(ev.start).slice(0,10), end = String(ev.end || '').slice(0,10) || addDays(d, 1);
+      for(var guard = 0; d < end && guard < 62; guard++){ out.push({ day:d, allDay:true, title:title, kind:kindOf(title) }); d = addDays(d, 1); }
+    } else {
+      var s = String(ev.start), e = String(ev.end || ev.start);
+      var sameDay = e.slice(0,10) === s.slice(0,10);
+      out.push({ day:s.slice(0,10), allDay:false, start:s.slice(11,16),
+        end:sameDay ? e.slice(11,16) : '24:00', endLabel:e.slice(11,16), nextDay:!sameDay,
+        title:title, kind:kindOf(title) });
+    }
+    return out;
+  }
+
+  function render(){
+    var main = document.getElementById('main');
+    var now = new Date(), today = iso(now), nowHM = hm(now);
+    document.getElementById('month').textContent = MONTHS[now.getMonth()];
+    main.setAttribute('aria-busy', 'false');
+
+    var html = '';
+    if(state.source === 'cache'){
+      html += '<p class="notice">Couldn’t reach your calendar, so this is the copy saved ' + esc(savedLabel(state.savedAt)) + '.</p>';
+    }
+    if(state.source === 'none'){
+      html += state.error === 'not_configured'
+        ? '<p class="notice"><b>Your Movement calendar isn’t connected yet.</b> Once the calendar read is switched on in the Apps Script, your sessions show here.</p>'
+        : '<p class="notice"><b>Couldn’t reach your calendar.</b> Check your connection and try again.</p><button class="more" type="button" id="retry">Try again</button>';
+      main.innerHTML = html + footer();
+      bindButtons();
+      return;
+    }
+
+    var byDay = {};
+    state.events.forEach(function(ev){
+      expand(ev).forEach(function(x){
+        if(x.day < state.from || x.day > state.to) return;
+        (byDay[x.day] = byDay[x.day] || []).push(x);
+      });
+    });
+
+    var any = false;
+    for(var d = state.from; d <= state.to; d = addDays(d, 1)){
+      var items = byDay[d] || [];
+      var isToday = d === today;
+      if(!items.length && !isToday) continue;
+      any = any || items.length > 0;
+      html += daySection(d, items, isToday, nowHM);
+    }
+    if(!any){
+      html += '<p class="notice empty">Nothing on your Movement calendar for these two weeks.</p>';
+    }
+    html += '<button class="more" type="button" id="more">Show the next two weeks</button>';
+    main.innerHTML = html + footer();
+    bindButtons();
+  }
+
+  function daySection(d, items, isToday, nowHM){
+    var date = parseISO(d);
+    var allDay = items.filter(function(x){ return x.allDay; });
+    var timed = items.filter(function(x){ return !x.allDay; })
+      .sort(function(a, b){ return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; });
+    var total = timed.reduce(function(n, x){ return n + Math.max(0, minutes(x.end) - minutes(x.start)); }, 0);
+    var name = isToday ? 'Today' : WEEKDAYS[date.getDay()];
+    var dateText = date.getDate() + ' ' + MONTHS[date.getMonth()];
+
+    var h = '<section class="day" id="day-' + d + '" aria-labelledby="h-' + d + '"' + (isToday ? ' data-today' : '') + '>';
+    h += '<div class="day-hd"><h2 id="h-' + d + '">' + name + (isToday ? '<span class="sr">, ' + WEEKDAYS[date.getDay()] + '</span>' : '') +
+      '</h2><span class="day-date">' + dateText + '</span>' +
+      (total ? '<span class="day-total">' + dur(total) + ' planned</span>' : '') + '</div>';
+
+    allDay.forEach(function(x){
+      var c = COLOURS[x.kind];
+      h += '<p class="allday" style="--c2:' + c[1] + '"><span>All day</span>' + esc(x.title) + '</p>';
+    });
+
+    if(!timed.length){
+      if(!allDay.length) h += '<p class="nothing">Nothing planned today.</p>';
+      return h + '</section>';
+    }
+
+    h += '<ul class="rows">';
+    var nowShown = !isToday;
+    timed.forEach(function(x, i){
+      if(!nowShown && x.start > nowHM){ h += nowLine(nowHM); nowShown = true; }
+      var c = COLOURS[x.kind];
+      var past = isToday && x.end <= nowHM;
+      var len = dur(minutes(x.end) - minutes(x.start));
+      h += '<li class="row' + (past ? ' past' : '') + '" style="--c:' + c[0] + ';--c2:' + c[1] + '">' +
+        '<div class="time">' + x.start + (len ? '<small>' + len + '</small>' : '') + '</div>' +
+        '<div class="rail" aria-hidden="true"><i></i></div>' +
+        '<div class="card"><p class="card-title">' + esc(x.title) + '</p>' +
+        '<p class="card-meta">' + x.start + ' – ' + x.endLabel + (x.nextDay ? ' next day' : '') + (past ? ' · Finished' : '') + '</p></div></li>';
+    });
+    if(!nowShown) h += nowLine(nowHM);
+    return h + '</ul></section>';
+  }
+
+  function nowLine(t){
+    return '<li class="now" role="img" aria-label="Now, ' + t + '"><b>' + t + '</b><i></i><span></span></li>';
+  }
+
+  function footer(){
+    return '<p class="foot">Looking for check-ins and plans? <a href="../">Open the full app</a></p>';
+  }
+
+  function savedLabel(ms){
+    if(!ms) return 'earlier';
+    var d = new Date(ms);
+    return iso(d) === iso(new Date()) ? 'at ' + hm(d) : 'on ' + d.getDate() + ' ' + MONTHS[d.getMonth()];
+  }
+
+  function bindButtons(){
+    var more = document.getElementById('more');
+    if(more) more.addEventListener('click', function(){
+      load(state.from, addDays(state.to, SPAN_DAYS), false);
+    });
+    var retry = document.getElementById('retry');
+    if(retry) retry.addEventListener('click', function(){ start(); });
+  }
+
+  function readCache(){
+    try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch(e){ return null; }
+  }
+  function writeCache(obj){
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(obj)); } catch(e){}
+  }
+
+  function load(from, to, paintCacheFirst){
+    var cache = readCache();
+    if(paintCacheFirst && cache && cache.from <= from && cache.events){
+      state = { from:from, to:to, events:cache.events, source:'cache-fresh', savedAt:cache.savedAt, error:null };
+      render();
+    }
+    var url = CALENDAR_URL + '?movement=1&from=' + from + '&to=' + to;
+    return fetch(url, { method:'GET', mode:'cors' })
+      .then(function(r){ return r.text(); })
+      .then(function(text){
+        var data;
+        try { data = JSON.parse(text); } catch(e){ data = { ok:false, error:'not_configured' }; }
+        if(!data || !data.ok){ throw { code: (data && data.error) || 'failed' }; }
+        state = { from:from, to:to, events:Array.isArray(data.events) ? data.events : [], source:'live', savedAt:Date.now(), error:null };
+        writeCache({ from:from, to:to, events:state.events, savedAt:state.savedAt });
+        render();
+      })
+      .catch(function(err){
+        var code = (err && err.code) || 'failed';
+        if(cache && cache.events && code !== 'not_configured'){
+          state = { from:from, to:to, events:cache.events, source:'cache', savedAt:cache.savedAt, error:code };
+        } else {
+          state = { from:from, to:to, events:[], source:'none', savedAt:null, error:code };
+        }
+        render();
+      });
+  }
+
+  function start(){
+    var today = iso(new Date());
+    load(today, addDays(today, SPAN_DAYS - 1), true);
+  }
+
+  function setHeaderHeight(){
+    var hd = document.getElementById('hd');
+    document.documentElement.style.setProperty('--hd-h', hd.offsetHeight + 'px');
+  }
+  setHeaderHeight();
+  window.addEventListener('resize', setHeaderHeight);
+
+  document.getElementById('today-btn').addEventListener('click', function(){
+    var el = document.querySelector('[data-today]');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(el){ el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'start' }); }
+    else { window.scrollTo({ top:0, behavior: reduce ? 'auto' : 'smooth' }); }
+  });
+
+  // Refresh when the app comes back to the front (an installed PWA resumes, it doesn't reload).
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible' && state.from){ load(state.from, state.to, false); }
+  });
+
+  start();
+})();
+</script>
+</body>
+</html>
